@@ -1,31 +1,31 @@
 --------------------------------------------------------------------------------
--- local_config.example.lua
+-- local_config.example.lua  (Korean version: local_config.example.ko.lua)
 --
--- 이 파일을 local_config.lua 로 복사한 뒤 자신의 환경에 맞게 수정하세요.
+-- Copy this file to local_config.lua and edit it for your environment.
 --   cp local_config.example.lua local_config.lua
--- local_config.lua 는 .gitignore 에 등록되어 커밋되지 않습니다.
+-- local_config.lua is listed in .gitignore and is never committed.
 --
--- 최상위 키는 기능(모듈)별 네임스페이스입니다. 사용하지 않는 기능의 키는
--- 지우거나 비워 둬도 됩니다 — 해당 모듈만 비활성 상태로 동작합니다.
---   inputSource     : modules/input_source.lua 에서 사용
---   appInputSource  : modules/app_input_source.lua 에서 사용
---   places          : modules/audio_by_location.lua 에서 사용
---   audioByLocation : modules/audio_by_location.lua 에서 사용
---   bluetooth       : modules/bluetooth_device.lua 에서 사용
--- 키를 생략하면 각 모듈에 적힌 기본값으로 동작합니다.
+-- Top-level keys are per-feature (module) namespaces. Keys for features you
+-- don't use can be removed or left empty — only that module stays inactive.
+--   inputSource     : used by modules/input_source.lua
+--   appInputSource  : used by modules/app_input_source.lua
+--   places          : used by modules/audio_by_location.lua
+--   audioByLocation : used by modules/audio_by_location.lua
+--   bluetooth       : used by modules/bluetooth_device.lua
+-- Omitted keys fall back to the defaults written in each module.
 --------------------------------------------------------------------------------
 
 return {
-  -- 한/영 전환 알림 (input_source 에서 사용. caps lock 알림도 이 값을 따름)
-  --   alertMode : "all" | "manual" | "off"   (기본값 "manual")
-  --               실행 중 변경은 콘솔에서 inputSource.setAlertMode("off")
+  -- Input source switch alert (input_source; the caps lock alert follows it too)
+  --   alertMode : "all" | "manual" | "off"   (default "manual")
+  --               change at runtime from the console: inputSource.setAlertMode("off")
   inputSource = {
     alertMode = "manual",
   },
 
-  -- 활성화 시 영어 입력으로 강제할 앱 (app_input_source 에서 사용)
-  --   targetApps : 번들 ID 목록. 지정하면 모듈 기본 목록을 대체
-  --                (확인: hs.application.frontmostApplication():bundleID())
+  -- Apps that force the English input source when activated (app_input_source)
+  --   targetApps : list of bundle IDs. Replaces the module's default list
+  --                (look up: hs.application.frontmostApplication():bundleID())
   appInputSource = {
     targetApps = {
       "com.googlecode.iterm2",
@@ -33,21 +33,22 @@ return {
     },
   },
 
-  -- 장소 정의 (audio_by_location 에서 사용)
-  -- 장소 id(키)와 개수는 자유롭게 정하세요. 각 장소에 지정 가능한 정책:
-  --   ssids         : 이 장소로 인식할 SSID 목록
-  --   fallback      : true 면 등록되지 않은 SSID 에 연결됐을 때 이 장소로
-  --                   간주 (하나만 정의. 유선/미연결은 여전히 장소 없음)
-  --   name          : 알림에 표시할 이름 (생략 시 장소 id)
-  --   audio         : 기본 오디오 상태 { muted, volume }
-  --   remember      : true 면 떠날 때 상태를 기억해두고 돌아오면 복원
-  --                   (이때 audio 는 저장값이 아직 없을 때만 쓰는 초기 기본값)
-  --   speakerOnly   : true 면 스피커류에만 적용 (이어폰 등 개인 기기 제외)
-  --   enforceOnWake : true 면 절전 복귀 시 강제 재적용
+  -- Place definitions (audio_by_location)
+  -- Place ids (keys) and count are up to you. Per-place policy:
+  --   ssids         : SSIDs that identify this place
+  --   fallback      : if true, used when connected to an unregistered SSID
+  --                   (define only one. Wired / disconnected still means no place)
+  --   name          : name shown in the alert (defaults to the place id)
+  --   audio         : default audio state { muted, volume }
+  --   remember      : if true, save the state when leaving and restore it on return
+  --                   (audio is then only the initial default before anything is saved)
+  --   speakerOnly   : if true, apply only to speakers (leave earbuds and other
+  --                   personal devices alone)
+  --   enforceOnWake : if true, force re-apply on wake from sleep
   places = {
     office = {
       ssids = { "MyOfficeWifi" },
-      name  = "회사",
+      name  = "Office",
       audio = { muted = true },
       remember = false,
       speakerOnly   = true,
@@ -55,43 +56,44 @@ return {
     },
     home = {
       ssids = { "MyHomeWifi", "MyHomeWifi_5G" },
-      name  = "집",
+      name  = "Home",
       audio = { muted = false, volume = 50 },
       remember = true,
     },
-    -- 필요한 만큼 추가:
+    -- Add as many as you need:
     -- cafe = {
     --   ssids = { "StarbucksWifi" },
-    --   name  = "카페",
+    --   name  = "Cafe",
     --   audio = { muted = true },
     --   speakerOnly = true,
     -- },
-    -- 등록되지 않은 SSID 대비 (공공장소 등에서 소리가 나지 않게):
+    -- For unregistered SSIDs (keep public places silent):
     -- outside = {
     --   fallback = true,
-    --   name  = "외부",
+    --   name  = "Outside",
     --   audio = { muted = true },
     --   speakerOnly   = true,
     --   enforceOnWake = true,
     -- },
   },
 
-  -- 장소 전환 알림 (audio_by_location 에서 사용)
-  --   notify : false 면 장소 전환 알림을 표시하지 않음 (기본값 true)
+  -- Place switch alert (audio_by_location)
+  --   notify : if false, no alert is shown on place switch (default true)
   audioByLocation = {
     notify = true,
   },
 
-  -- 블루투스 기기 정의 (bluetooth_device 에서 사용. blueutil 설치 필요)
-  -- 기기 id(키)와 개수는 자유. 기기별 설정:
-  --   name          : 시스템에 표시되는 기기 이름 (연결 감지에 사용.
-  --                   시스템 설정 → 블루투스 에 보이는 이름 그대로)
-  --   mac           : 기기 MAC 주소 (`blueutil --paired` 로 확인)
-  --   hotkey        : 연결/해제 토글 단축키 { mods, key } (생략 가능)
-  --   autoReconnect : true 면 착용한 채 자리를 비워 끊겼다가 돌아왔을 때
-  --                   자동 재연결 (BLE 광고 근접 감지. helpers/ble-adv-watch
-  --                   빌드 필요, 모듈 헤더 참고. 단축키로 끊은 기기는 다시
-  --                   연결할 때까지 자동화가 꺼짐)
+  -- Bluetooth device definitions (bluetooth_device; requires blueutil)
+  -- Device ids (keys) and count are up to you. Per-device settings:
+  --   name          : device name as shown by the system (used for connection
+  --                   detection; exactly as in System Settings → Bluetooth)
+  --   mac           : device MAC address (find it with `blueutil --paired`)
+  --   hotkey        : connect/disconnect toggle hotkey { mods, key } (optional)
+  --   autoReconnect : if true, reconnect automatically when you left wearing it
+  --                   (link lost by distance) and come back (BLE advertisement
+  --                   proximity detection; requires building helpers/ble-adv-watch,
+  --                   see the module header. A device disconnected via the hotkey
+  --                   stays out of automation until you connect it again)
   bluetooth = {
     devices = {
       -- earbuds = {

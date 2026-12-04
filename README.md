@@ -95,6 +95,7 @@ To add a suite, just drop a `tests/test_<feature>.lua` file returning `{ { name 
 ├── init.lua                    # entry point: loads modules, reload hotkey
 ├── local_config.lua            # machine-local settings (SSIDs etc., not committed)
 ├── local_config.example.lua    # template for local_config
+├── local_config.example.ko.lua # template for local_config (Korean comments)
 └── modules/
     ├── alert.lua               # shared alert UI
     ├── input_source.lua        # Korean/English toggle + switch alert

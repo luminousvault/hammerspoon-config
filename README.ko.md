@@ -24,7 +24,7 @@ macOS 자동화 도구 [Hammerspoon](https://www.hammerspoon.org/) 개인 설정
 ```bash
 git clone <repo-url> ~/.hammerspoon
 cd ~/.hammerspoon
-cp local_config.example.lua local_config.lua   # 장소와 SSID 정의
+cp local_config.example.ko.lua local_config.lua   # 장소와 SSID 정의
 ```
 
 1. Hammerspoon 설치: `brew install --cask hammerspoon`
@@ -35,7 +35,7 @@ cp local_config.example.lua local_config.lua   # 장소와 SSID 정의
 
 ## 설정 (`local_config.lua`)
 
-머신 전용 설정은 `local_config.lua` 에 둡니다 (커밋 안 됨. 전체 키는 `local_config.example.lua` 참고). 생략한 키는 각 모듈에 적힌 기본값으로 동작합니다. 수정 후 리로드하세요.
+머신 전용 설정은 `local_config.lua` 에 둡니다 (커밋 안 됨. 전체 키는 `local_config.example.ko.lua` 참고). 생략한 키는 각 모듈에 적힌 기본값으로 동작합니다. 수정 후 리로드하세요.
 
 | 키 | 사용 모듈 | 기본값 | 설명 |
 |---|---|---|---|
@@ -94,7 +94,8 @@ customAlert.show("메시지")       -- 공통 알림 직접 호출
 ~/.hammerspoon/
 ├── init.lua                    # 진입점: 모듈 로드, 리로드 단축키
 ├── local_config.lua            # 머신 전용 설정 (SSID 등, 커밋 안 됨)
-├── local_config.example.lua    # local_config 템플릿
+├── local_config.example.lua    # local_config 템플릿 (영어 주석)
+├── local_config.example.ko.lua # local_config 템플릿 (한국어 주석)
 └── modules/
     ├── alert.lua               # 공통 알림 UI
     ├── input_source.lua        # 한/영 전환 + 전환 알림
