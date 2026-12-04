@@ -33,6 +33,26 @@ cp local_config.example.lua local_config.lua   # define your places and SSIDs
    - **Accessibility** (System Settings → Privacy & Security): required for key event taps (`eventtap`)
    - **Location Services**: required to read the SSID on macOS Sonoma and later (otherwise the SSID is always nil)
 
+## Configuration (`local_config.lua`)
+
+Machine-local settings live in `local_config.lua` (git-ignored; see `local_config.example.lua` for every key). Omitted keys fall back to the defaults written in each module. Reload after editing.
+
+| Key | Used by | Default | Description |
+|---|---|---|---|
+| `inputSource.alertMode` | `input_source`, `caps_lock` | `"manual"` | Input source switch alert: `"all"` / `"manual"` / `"off"`. CAPS LOCK alert follows it |
+| `appInputSource.targetApps` | `app_input_source` | iTerm2, VSCode | Bundle IDs forced to English on activation. Replaces the default list |
+| `places` | `audio_by_location` | — | Place definitions (SSIDs + audio policy) |
+| `audioByLocation.notify` | `audio_by_location` | `true` | `false` hides the place switch alert |
+| `bluetooth.devices` | `bluetooth_device` | — | Device definitions (name, MAC, hotkey, `autoReconnect`) |
+
+```lua
+return {
+  inputSource    = { alertMode = "off" },
+  appInputSource = { targetApps = { "com.googlecode.iterm2", "com.microsoft.VSCode" } },
+  audioByLocation = { notify = true },
+}
+```
+
 ## Usage
 
 - Reload config: `⌘⌥⌃R` (or menu bar icon → Reload Config)

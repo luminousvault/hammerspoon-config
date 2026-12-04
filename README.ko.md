@@ -33,6 +33,26 @@ cp local_config.example.lua local_config.lua   # 장소와 SSID 정의
    - **손쉬운 사용** (시스템 설정 → 개인정보 보호 및 보안): 키 이벤트 감지(`eventtap`)에 필요
    - **위치 서비스**: macOS Sonoma 이후 SSID 조회에 필요 (없으면 SSID 가 항상 nil)
 
+## 설정 (`local_config.lua`)
+
+머신 전용 설정은 `local_config.lua` 에 둡니다 (커밋 안 됨. 전체 키는 `local_config.example.lua` 참고). 생략한 키는 각 모듈에 적힌 기본값으로 동작합니다. 수정 후 리로드하세요.
+
+| 키 | 사용 모듈 | 기본값 | 설명 |
+|---|---|---|---|
+| `inputSource.alertMode` | `input_source`, `caps_lock` | `"manual"` | 한/영 전환 알림: `"all"` / `"manual"` / `"off"`. CAPS LOCK 알림도 이 값을 따름 |
+| `appInputSource.targetApps` | `app_input_source` | iTerm2, VSCode | 활성화 시 영어로 강제할 앱 번들 ID 목록. 지정하면 기본 목록을 대체 |
+| `places` | `audio_by_location` | — | 장소 정의 (SSID + 오디오 정책) |
+| `audioByLocation.notify` | `audio_by_location` | `true` | `false` 면 장소 전환 알림 숨김 |
+| `bluetooth.devices` | `bluetooth_device` | — | 기기 정의 (이름, MAC, 단축키, `autoReconnect`) |
+
+```lua
+return {
+  inputSource    = { alertMode = "off" },
+  appInputSource = { targetApps = { "com.googlecode.iterm2", "com.microsoft.VSCode" } },
+  audioByLocation = { notify = true },
+}
+```
+
 ## 사용법
 
 - 설정 리로드: `⌘⌥⌃R` (또는 메뉴바 아이콘 → Reload Config)
