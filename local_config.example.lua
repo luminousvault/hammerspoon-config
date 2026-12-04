@@ -7,11 +7,32 @@
 --
 -- 최상위 키는 기능(모듈)별 네임스페이스입니다. 사용하지 않는 기능의 키는
 -- 지우거나 비워 둬도 됩니다 — 해당 모듈만 비활성 상태로 동작합니다.
---   places    : modules/audio_by_location.lua 에서 사용
---   bluetooth : modules/bluetooth_device.lua 에서 사용
+--   inputSource     : modules/input_source.lua 에서 사용
+--   appInputSource  : modules/app_input_source.lua 에서 사용
+--   places          : modules/audio_by_location.lua 에서 사용
+--   audioByLocation : modules/audio_by_location.lua 에서 사용
+--   bluetooth       : modules/bluetooth_device.lua 에서 사용
+-- 키를 생략하면 각 모듈에 적힌 기본값으로 동작합니다.
 --------------------------------------------------------------------------------
 
 return {
+  -- 한/영 전환 알림 (input_source 에서 사용. caps lock 알림도 이 값을 따름)
+  --   alertMode : "all" | "manual" | "off"   (기본값 "manual")
+  --               실행 중 변경은 콘솔에서 inputSource.setAlertMode("off")
+  inputSource = {
+    alertMode = "manual",
+  },
+
+  -- 활성화 시 영어 입력으로 강제할 앱 (app_input_source 에서 사용)
+  --   targetApps : 번들 ID 목록. 지정하면 모듈 기본 목록을 대체
+  --                (확인: hs.application.frontmostApplication():bundleID())
+  appInputSource = {
+    targetApps = {
+      "com.googlecode.iterm2",
+      "com.microsoft.VSCode",
+    },
+  },
+
   -- 장소 정의 (audio_by_location 에서 사용)
   -- 장소 id(키)와 개수는 자유롭게 정하세요. 각 장소에 지정 가능한 정책:
   --   ssids         : 이 장소로 인식할 SSID 목록
@@ -53,6 +74,12 @@ return {
     --   speakerOnly   = true,
     --   enforceOnWake = true,
     -- },
+  },
+
+  -- 장소 전환 알림 (audio_by_location 에서 사용)
+  --   notify : false 면 장소 전환 알림을 표시하지 않음 (기본값 true)
+  audioByLocation = {
+    notify = true,
   },
 
   -- 블루투스 기기 정의 (bluetooth_device 에서 사용. blueutil 설치 필요)

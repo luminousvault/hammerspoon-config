@@ -82,6 +82,11 @@ local WAKE_SETTLE = 6
 
 local LOG_KEY   = "audio.place"   -- 현재 장소 저장 키
 local NOTIFY    = true            -- true 면 전환 시 알림 표시
+-- local_config.lua 의 audioByLocation.notify 로 덮어쓰기 (false 도 유효하므로 nil 만 무시)
+if type(localConfig.audioByLocation) == "table"
+    and localConfig.audioByLocation.notify ~= nil then
+  NOTIFY = localConfig.audioByLocation.notify and true or false
+end
 
 --------------------------------------------------------------------------------
 -- 내부 유틸

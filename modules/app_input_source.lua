@@ -4,7 +4,8 @@
 -- 지정한 앱(터미널, 에디터 등)으로 전환(활성화)되면 입력 소스를 영어로
 -- 강제합니다. 한글 상태로 터미널에 명령을 치는 사고를 막는 용도입니다.
 --
--- 대상 앱은 아래 TARGET_APPS 에 번들 ID 로 등록합니다. 번들 ID 는 콘솔에서
+-- 대상 앱은 아래 TARGET_APPS 에 번들 ID 로 등록합니다 (local_config.lua 의
+-- appInputSource.targetApps 가 있으면 그 목록으로 대체). 번들 ID 는 콘솔에서
 --   hs.application.frontmostApplication():bundleID()
 -- 로 확인할 수 있습니다.
 --
@@ -34,6 +35,20 @@ local TARGET_APPS = {
   ["com.googlecode.iterm2"] = true,
   ["com.microsoft.VSCode"]  = true,
 }
+
+-- local_config.lua 의 appInputSource.targetApps (번들 ID 목록) 가 있으면 대체
+do
+  local ok, localConfig = pcall(require, "local_config")
+  local apps = ok and type(localConfig) == "table"
+    and type(localConfig.appInputSource) == "table"
+    and localConfig.appInputSource.targetApps
+  if type(apps) == "table" then
+    TARGET_APPS = {}
+    for _, bundleID in ipairs(apps) do
+      TARGET_APPS[bundleID] = true
+    end
+  end
+end
 
 -- 전환 재확인 대기 시간(초). 한글 입력기 상태에 따라 첫 전환이
 -- 반영되지 않는 경우가 있어 이 시간 뒤에 확인하고 재시도합니다.

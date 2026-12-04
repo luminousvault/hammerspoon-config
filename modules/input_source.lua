@@ -86,7 +86,26 @@ M.AlertMode = {
   OFF    = "off",      -- 표시 안 함
 }
 
-local ALERT_MODE = M.AlertMode.MANUAL   -- 기본값
+local ALERT_MODE = M.AlertMode.MANUAL   -- 기본값 (local_config 의 inputSource.alertMode 로 덮어쓰기)
+
+-- local_config.lua 의 inputSource.alertMode 가 유효한 값이면 기본값 대신 사용
+do
+  local ok, localConfig = pcall(require, "local_config")
+  local mode = ok and type(localConfig) == "table"
+    and type(localConfig.inputSource) == "table"
+    and localConfig.inputSource.alertMode
+  if mode then
+    local valid = false
+    for _, v in pairs(M.AlertMode) do
+      if v == mode then valid = true end
+    end
+    if valid then
+      ALERT_MODE = mode
+    else
+      print("[input_source] invalid inputSource.alertMode in local_config: " .. tostring(mode))
+    end
+  end
+end
 
 -- 알림에 쓸 입력 소스 표시 정보. 키는 Hammerspoon 이 주는 내부 영문 이름
 -- (macOS 메뉴 막대가 쓰는 현지화 이름은 API 로 노출되지 않음).
